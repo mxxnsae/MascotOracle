@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MASCOT ORACLE v1.99β // 마스코트 신탁</title>
+<title>MASCOT ORACLE v0.00β // 마스코트 신탁</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&family=Orbit&family=Press+Start+2P&display=swap');
+  @import url('https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css');
 
   :root {
     --pink: #FF1493;
@@ -14,8 +14,8 @@
     --dark: #05050f;
     --darker: #020208;
     --mid: #0d0d1a;
-    --pink-dim: #99006b;
-    --cyan-dim: #006666;
+    --pink-dim: #5f0644;
+    --cyan-dim: #279a9a;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -67,17 +67,22 @@
 
   /* ── WINDOW ── */
   .window {
-    background-color: var(--darker);
-    background-image: url('mascots.png');
-    background-size: cover;
-    background-position: center top;
-    border: 2px solid var(--pink);
-    box-shadow: 0 0 10px var(--pink), 0 0 40px rgba(255,20,147,0.2), inset 0 0 30px rgba(0,0,0,0.5);
+    background-color: rgba(5,3,18,0.28);
+    backdrop-filter: blur(8px) saturate(1.8) brightness(1.1);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.1);
+    border: 1px solid rgba(255,20,147,0.35);
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 0.5px rgba(255,255,255,0.08) inset,
+      0 0 12px rgba(255,20,147,0.3),
+      0 0 50px rgba(255,20,147,0.1),
+      0 30px 60px rgba(0,0,0,0.35);
     width: 100%;
     max-width: 680px;
     margin-bottom: 20px;
     animation: borderFlicker 8s infinite;
     position: relative;
+    overflow: hidden;
   }
 
   /* Dark + noise overlay on top of mascot image */
@@ -85,7 +90,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(2, 2, 8, 0.82);
+    background: rgba(2, 2, 8, 0.1);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 0;
@@ -110,7 +115,7 @@
   }
 
   .titlebar-title {
-    font-family: 'Press Start 2P', monospace;
+    font-family: 'Galmuri11', monospace;
     font-size: 8px;
     color: var(--pink);
     text-shadow: 0 0 8px var(--pink);
@@ -191,7 +196,7 @@
   .btn-oracle {
     width: 100%; padding: 14px;
     background: transparent; border: 2px solid var(--pink);
-    color: var(--pink); font-family: 'Press Start 2P', monospace;
+    color: var(--pink); font-family: 'Galmuri11', monospace;
     font-size: 10px; letter-spacing: 3px; cursor: pointer;
     text-transform: uppercase;
     box-shadow: 0 0 8px rgba(255,20,147,0.3);
@@ -228,7 +233,7 @@
   @keyframes glitchPulse { 0%,100% { opacity: 1; transform: none; } 50% { opacity: 0.4; transform: translateX(2px); } }
 
   .fortune-section { margin-bottom: 20px; }
-  .fortune-header { font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--pink); letter-spacing: 2px; margin-bottom: 10px; text-shadow: 0 0 6px var(--pink); }
+  .fortune-header { font-family: 'Galmuri11', monospace; font-size: 8px; color: var(--pink); letter-spacing: 2px; margin-bottom: 10px; text-shadow: 0 0 6px var(--pink); }
   .fortune-text { font-size: 13px; line-height: 1.9; color: var(--purple); letter-spacing: 0.5px; }
   .fortune-text-en { font-size: 11px; line-height: 1.8; color: var(--cyan-dim); letter-spacing: 0.5px; border-left: 2px solid var(--cyan-dim); padding-left: 12px; margin-top: 10px; font-style: italic; }
 
@@ -242,11 +247,11 @@
 
   /* ── TALISMAN ── */
   .talisman-wrap { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
-  .talisman-label { font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--pink); letter-spacing: 2px; margin-bottom: 12px; text-shadow: 0 0 6px var(--pink); }
+  .talisman-label { font-family: 'Galmuri11', monospace; font-size: 8px; color: var(--pink); letter-spacing: 2px; margin-bottom: 12px; text-shadow: 0 0 6px var(--pink); }
   #talismanCanvas { border: 3px solid var(--darker); box-shadow: 0 0 20px rgba(0,0,0,0.5); }
   .talisman-code { font-size: 9px; color: var(--cyan-dim); margin-top: 8px; letter-spacing: 2px; }
   .talisman-card-title {
-    font-family: 'Press Start 2P', monospace;
+    font-family: 'Galmuri11', monospace;
     font-size: 9px;
     color: var(--purple);
     letter-spacing: 3px;
@@ -262,7 +267,7 @@
   .btn-offering {
     width: 100%; padding: 12px;
     background: transparent; border: 2px solid #FFD700;
-    color: #FFD700; font-family: 'Press Start 2P', monospace;
+    color: #FFD700; font-family: 'Galmuri11', monospace;
     font-size: 9px; letter-spacing: 2px; cursor: pointer;
     margin-top: 8px; transition: all 0.15s;
     text-shadow: 0 0 6px #FFD700;
@@ -284,7 +289,7 @@
   #offeringMsg {
     display: none;
     text-align: center;
-    font-family: 'Press Start 2P', monospace;
+    font-family: 'Galmuri11', monospace;
     font-size: 10px;
     color: #FFD700;
     letter-spacing: 2px;
@@ -313,7 +318,7 @@
 
   /* ── STATUSBAR ── */
   .statusbar {
-    background: #0a0a14; border-top: 1px solid var(--pink-dim);
+    background: #ff1493; border-top: 1px solid var(--pink-dim);
     padding: 4px 10px; font-size: 9px; color: var(--pink-dim);
     display: flex; justify-content: space-between; letter-spacing: 1px;
   }
@@ -347,7 +352,7 @@
   .bug-popup .titlebar { background: linear-gradient(90deg, #660033, #1a001a); }
   .bug-popup-body { padding: 10px 12px; color: var(--purple); line-height: 1.8; font-family: 'Gothic A1', sans-serif; }
 
-  .footnote { font-size: 9px; color: #aaa; text-align: center; margin-top: 10px; letter-spacing: 1px; }
+  .footnote { font-size: 10px; color: #cdff82; text-align: center; margin-top: 50px; letter-spacing: 1px; }
 
   /* ── MUTE BUTTON ── */
   #muteBtn {
@@ -479,7 +484,7 @@
   #errorOverlay.active { display: flex; }
   @keyframes overlayFlicker { 0%,100% { background: #000; } 50% { background: #1a0000; } }
   .error-overlay-title {
-    font-family: 'Press Start 2P', monospace;
+    font-family: 'Galmuri11', monospace;
     font-size: clamp(14px, 4vw, 28px);
     color: var(--pink);
     text-shadow: 0 0 20px var(--pink), 0 0 60px var(--pink);
@@ -504,9 +509,49 @@
     text-align: center;
     opacity: 0.7;
   }
+
+  /* ── CRYSTAL BALL ── */
+  #crystalWrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #crystalImg {
+    width: min(92vw, 92vh);
+    height: min(92vw, 92vh);
+    object-fit: contain;
+    opacity: 0.88;
+    mix-blend-mode: luminosity;
+    filter: drop-shadow(0 0 40px rgba(255,20,147,0.25)) drop-shadow(0 0 80px rgba(0,255,255,0.15));
+    animation: crystalFloat 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes crystalFloat {
+    from { transform: translateY(-8px) scale(1); }
+    to   { transform: translateY(8px) scale(1.015); }
+  }
+
+  /* Window sits above crystal */
+  .window {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Scan lines & vignette sit above crystal too */
+  body::before, body::after { z-index: 2; }
 </style>
 </head>
 <body>
+
+<!-- CRYSTAL BALL BG -->
+<div id="crystalWrap">
+  <img id="crystalImg" src="crystal.png" alt="">
+</div>
 
 <!-- MUTE BUTTON -->
 <button id="muteBtn" onclick="toggleMute()">🔊 BGM</button>
@@ -557,7 +602,7 @@
 <!-- MAIN WINDOW -->
 <div class="window" id="mainWindow">
   <div class="titlebar">
-    <span class="titlebar-title">★ MASCOT ORACLE v1.99β // 마스코트 신탁 ★</span>
+    <span class="titlebar-title">★ MASCOT ORACLE v0.00β // 마스코트 신탁 ★</span>
     <div class="titlebar-btns"><span>_</span><span>□</span><span onclick="triggerCloseError()">×</span></div>
   </div>
 
@@ -645,7 +690,7 @@
   </div><!-- /window-body -->
   <div class="statusbar">
     <span id="statusLeft">READY // 대기중</span>
-    <span id="statusRight">ORACLE ENGINE v1.99β</span>
+    <span id="statusRight">ORACLE ENGINE v0.00β</span>
   </div>
 </div>
 
@@ -1185,7 +1230,7 @@ function drawTalisman(seed, pillars) {
 const bgm = new Audio('bgm.mp3');
 bgm.loop = true;
 bgm.playbackRate = 0.5;
-bgm.volume = 0.4;
+bgm.volume = 0.2;
 
 const sfx = {
   invoke : new Audio('sfx_invoke.wav'),
